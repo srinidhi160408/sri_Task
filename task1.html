@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recovery Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #e8f5e9;
+      padding: 20px;
+    }
+    .container {
+      width: 350px;
+      background: white;
+      padding: 20px;
+      margin: auto;
+      border-radius: 10px;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #c8e6c9;
+      margin: 5px 0;
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Recovery Tracker</h2>
+
+    <input type="text" id="activity" placeholder="Enter Exercise / Activity">
+    <input type="date" id="date">
+    <button onclick="addTask()">Add Progress</button>
+
+    <ul id="list"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let activity = document.getElementById("activity").value;
+      let date = document.getElementById("date").value;
+
+      if (activity === "" || date === "") {
+        alert("Please enter all details");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.innerHTML = activity + " - " + date + " ✅";
+
+      document.getElementById("list").appendChild(li);
+
+      document.getElementById("activity").value = "";
+      document.getElementById("date").value = "";
+    }
+  </script>
+</body>
+</html>
